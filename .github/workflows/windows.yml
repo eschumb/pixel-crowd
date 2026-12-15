@@ -1,0 +1,78 @@
+# Pixel Crowd para Windows: pruebas, instaladores (.msi y -setup.exe) y el manual en PDF en una PC de GitHub.
+# Todo queda en Actions → la ejecución → Artifacts («Pixel-Crowd-Windows»).
+# Se corre solo con cada push a main, o a mano en Actions → Windows → Run workflow.
+name: Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            src-tauri
+            crowd-core
+
+      - name: Dependencias
+        run: npm install
+
+      - name: Pruebas
+        run: |
+          cargo test --manifest-path crowd-core/Cargo.toml --features hardware
+          cargo test --manifest-path src-tauri/Cargo.toml
+
+      - name: Manual en PDF
+        # beforeBuildCommand lo vuelve a armar; aquí se arma antes para fallar temprano si algo anda mal
+        shell: bash
+        run: |
+          node docs/manual/generar-pdf.js
+          test -s crowd-core/manual/Manual-Pixel-Crowd.pdf
+
+      - name: Compilar los instaladores
+        run: npx tauri build
+
+      - name: Juntar los archivos
+        shell: bash
+        run: |
+          VER=$(node -p "require('./src-tauri/tauri.conf.json').version")
+          OUT="dist/Pixel-Crowd-$VER-Windows"
+          mkdir -p "$OUT"
+          cp src-tauri/target/release/bundle/msi/*.msi "$OUT/Pixel-Crowd-$VER-Windows.msi"
+          cp src-tauri/target/release/bundle/nsis/*-setup.exe "$OUT/Pixel-Crowd-$VER-Windows-instalador.exe"
+          cp crowd-core/manual/Manual-Pixel-Crowd.pdf "$OUT/Manual-Pixel-Crowd-$VER.pdf"
+          ls -la "$OUT"
+          echo "OUT=$OUT" >> "$GITHUB_ENV"
+
+      - name: Revisar que la app arranca
+        # se abre el programa compilado: si le falta algo se cierra en los primeros segundos
+        shell: pwsh
+        run: |
+          $env:PX_TOKEN_FILE = "$env:RUNNER_TEMP\px.txt"
+          $p = Start-Process -FilePath src-tauri\target\release\pixel-crowd.exe -PassThru
+          Start-Sleep -Seconds 15
+          if ($p.HasExited) { throw "La app se cerró sola (código $($p.ExitCode))" }
+          if (-not (Test-Path $env:PX_TOKEN_FILE)) { throw "El servidor para los teléfonos no arrancó" }
+          $pt = (Get-Content $env:PX_TOKEN_FILE).Split(' ')[0]
+          $r = Invoke-WebRequest -UseBasicParsing "http://127.0.0.1:$pt/"
+          if ($r.StatusCode -ne 200) { throw "La página del público no responde" }
+          Write-Host "La app sigue abierta y la página del público responde en el puerto $pt"
+          Stop-Process -Id $p.Id -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Pixel-Crowd-Windows
+          path: ${{ env.OUT }}
+          if-no-files-found: error

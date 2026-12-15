@@ -43,3 +43,12 @@ El nombre visible está en `crowd-core/src/model.rs` (`NOMBRE_APP`), `src-tauri/
 El manual está en `docs/MANUAL.md` con sus capturas en `docs/manual/img` y las novedades en `docs/NOVEDADES.md`.
 Cada compilación (`npx tauri build`, `compilar.cmd`, `scripts/compilar-macos.sh` o GitHub Actions) arma el PDF con Edge o Chrome
 (`node docs/manual/generar-pdf.js`), lo mete dentro de la app (botón **Manual**) y deja una copia junto a los instaladores.
+
+## Compilar en GitHub
+
+Cada push a `main` compila en GitHub Actions las dos versiones, cada una con su manual en PDF:
+
+- **Windows** (`.github/workflows/windows.yml`): `.msi`, instalador `.exe` y manual → artefacto `Pixel-Crowd-Windows`.
+- **macOS** (`.github/workflows/macos.yml`): `.dmg` universal (Apple Silicon e Intel) y manual → artefacto `Pixel-Crowd-macOS`.
+
+También se pueden lanzar a mano en Actions → Windows o macOS → Run workflow.
