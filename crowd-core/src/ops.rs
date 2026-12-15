@@ -169,6 +169,10 @@ pub fn command(core: &Shared, text: &str) {
                 Err(e) => core.toast(&format!("No se pudo guardar: {e}"), "error"),
             }
         }
+        "manual" => match crate::manual::abrir() {
+            Ok(()) => core.toast("Abriendo el manual…", "ok"),
+            Err(e) => core.toast(&e, "error"),
+        },
         "export.gdtf" => {
             let show = core.show.lock().unwrap().clone();
             let Some(p) = core.host.pick_save("Pixel-Crowd.gdtf", "gdtf") else { return };

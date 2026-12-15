@@ -4,6 +4,7 @@ pub mod core;
 pub mod files;
 pub mod gdtf;
 pub mod io;
+pub mod manual;
 pub mod model;
 pub mod ops;
 pub mod server;

@@ -4,7 +4,8 @@
   "version": "0.1.0",
   "identifier": "com.pixelcrowd.app",
   "build": {
-    "frontendDist": "../ui"
+    "frontendDist": "../ui",
+    "beforeBuildCommand": "node docs/manual/generar-pdf.js"
   },
   "app": {
     "windows": [],

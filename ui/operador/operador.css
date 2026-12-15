@@ -41,6 +41,8 @@ nav#side { width: 220px; flex: none; padding: 18px 14px 14px; display: flex; fle
 nav#side a { padding: 10px 14px; border-radius: 999px; color: var(--dim); text-decoration: none; cursor: pointer; }
 nav#side a:hover { color: #fff; }
 nav#side a.on { background: rgba(255, 255, 255, 0.9); color: #111; font-weight: 600; }
+#side a.manual { margin-top: auto; opacity: 0.85; }
+#side a.manual + .serverbox { margin-top: 8px; }
 .serverbox { margin-top: auto; padding: 12px; border-radius: 16px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); font-size: 12px; color: var(--dim); line-height: 1.7; overflow-wrap: anywhere; }
 .ok { color: var(--run); } .bad { color: var(--stop); } .warn { color: var(--amber); }
 

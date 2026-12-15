@@ -106,7 +106,7 @@
 
   function nav(view) {
     S.view = view;
-    for (const a of $$('nav#side a')) a.classList.toggle('on', a.dataset.view === view);
+    for (const a of $$('nav#side a[data-view]')) a.classList.toggle('on', a.dataset.view === view);
     for (const v of $$('main .view')) v.hidden = v.id !== 'v-' + view;
     refresh('view');
   }
@@ -138,7 +138,8 @@
 
   function start() {
     if (window.PCCLic) window.PCCLic.construir();
-    for (const a of $$('nav#side a')) a.onclick = () => nav(a.dataset.view);
+    for (const a of $$('nav#side a[data-view]')) a.onclick = () => nav(a.dataset.view);
+    $('#bManual').onclick = () => send({ cmd: 'manual' });
     $('#showName').oninput = (e) => { S.show.name = e.target.value; edited({ quiet: true }); };
     $('#bNew').onclick = () => { if (!S.modified || confirm('Hay cambios sin guardar. ¿Empezar un show nuevo?')) send({ cmd: 'newShow' }); };
     $('#bOpen').onclick = () => { if (!S.modified || confirm('Hay cambios sin guardar. ¿Abrir otro show?')) send({ cmd: 'open' }); };

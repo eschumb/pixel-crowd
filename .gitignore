@@ -4,3 +4,5 @@ dist/
 registros/
 *.crowd.tmp
 src-tauri/gen/
+crowd-core/manual/*.pdf
+docs/manual/manual.html

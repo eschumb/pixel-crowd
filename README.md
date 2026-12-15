@@ -37,3 +37,9 @@ Muestra en la terminal la dirección del operador (ábrela en el navegador) y la
 ## Cambiar el nombre
 
 El nombre visible está en `crowd-core/src/model.rs` (`NOMBRE_APP`), `src-tauri/tauri.conf.json` (`productName`) y en los títulos de `ui/operador/index.html` y `ui/publico/index.html`.
+
+## Manual
+
+El manual está en `docs/MANUAL.md` con sus capturas en `docs/manual/img` y las novedades en `docs/NOVEDADES.md`.
+Cada compilación (`npx tauri build`, `compilar.cmd`, `scripts/compilar-macos.sh` o GitHub Actions) arma el PDF con Edge o Chrome
+(`node docs/manual/generar-pdf.js`), lo mete dentro de la app (botón **Manual**) y deja una copia junto a los instaladores.

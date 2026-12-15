@@ -11,6 +11,7 @@
     "test": "cargo test --manifest-path crowd-core/Cargo.toml"
   },
   "devDependencies": {
-    "@tauri-apps/cli": "^2.9.0"
+    "@tauri-apps/cli": "^2.9.0",
+    "marked": "^15.0.12"
   }
 }

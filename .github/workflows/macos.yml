@@ -46,6 +46,12 @@ jobs:
       - name: Pruebas del núcleo
         run: cargo test --manifest-path crowd-core/Cargo.toml --features hardware
 
+      - name: Revisar que el manual en PDF se generó
+        # beforeBuildCommand lo arma con Chrome; aquí se arma antes para fallar temprano si algo anda mal
+        run: |
+          node docs/manual/generar-pdf.js
+          test -s crowd-core/manual/Manual-Pixel-Crowd.pdf
+
       - name: Compilar el .dmg universal
         # sin certificado de Apple: firma «ad hoc» (la primera vez se abre con clic derecho → Abrir)
         env:
@@ -77,5 +83,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: Pixel-Crowd-macOS
-          path: src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
+          path: |
+            src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
+            crowd-core/manual/Manual-Pixel-Crowd.pdf
           if-no-files-found: error
