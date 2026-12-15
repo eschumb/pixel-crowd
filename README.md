@@ -41,14 +41,12 @@ El nombre visible está en `crowd-core/src/model.rs` (`NOMBRE_APP`), `src-tauri/
 ## Manual
 
 El manual está en `docs/MANUAL.md` con sus capturas en `docs/manual/img` y las novedades en `docs/NOVEDADES.md`.
-Cada compilación (`npx tauri build`, `compilar.cmd`, `scripts/compilar-macos.sh` o GitHub Actions) arma el PDF con Edge o Chrome
+Cada compilación (`npx tauri build`, `compilar.cmd` o `scripts/compilar-macos.sh`) arma el PDF con Edge o Chrome
 (`node docs/manual/generar-pdf.js`), lo mete dentro de la app (botón **Manual**) y deja una copia junto a los instaladores.
 
-## Compilar en GitHub
+## Compilar
 
-Cada push a `main` compila en GitHub Actions las dos versiones, cada una con su manual en PDF:
+Todo se compila local, no en GitHub:
 
-- **Windows** (`.github/workflows/windows.yml`): `.msi`, instalador `.exe` y manual → artefacto `Pixel-Crowd-Windows`.
-- **macOS** (`.github/workflows/macos.yml`): `.dmg` universal (Apple Silicon e Intel) y manual → artefacto `Pixel-Crowd-macOS`.
-
-También se pueden lanzar a mano en Actions → Windows o macOS → Run workflow.
+- **Windows**: `compilar.cmd` (la primera vez, `scripts\preparar-windows.ps1`). Deja los instaladores y el manual en `dist\Pixel-Crowd-<versión>-Windows\`.
+- **Mac** (en una Mac): `bash scripts/compilar-macos.sh`. Deja el `.dmg` y el manual en `dist/Pixel-Crowd-<versión>-Mac/`.

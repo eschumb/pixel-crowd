@@ -8,4 +8,5 @@
 - El manual tiene edición Windows y edición Mac. Lo que es de un solo sistema va entre `<!-- solo:windows -->` o `<!-- solo:mac -->` y `<!-- /solo -->`; los atajos se escriben `{{Ctrl}}+S` (sale Ctrl+S o ⌘S).
 - El PDF del manual se arma solo en cada compilación (`beforeBuildCommand` → `docs/manual/generar-pdf.js`) y viaja dentro de la app (botón «Manual», `crowd-core/src/manual.rs`). No se sube el PDF al repositorio.
 - Pruebas: `cargo test --manifest-path crowd-core/Cargo.toml` y `cargo test --manifest-path src-tauri/Cargo.toml`; de punta a punta `python tests/e2e.py <puerto> <llave>`.
+- Se compila solo local (`compilar.cmd` en Windows, `scripts/compilar-macos.sh` en Mac). No usar GitHub Actions ni crear workflows: Humberto lo pidió.
 - Licencias: mismo sistema que Control Cues y Control Light (prefijos PX2/PX3, app «px»). No tocar `src-tauri/keys/` sin que lo pida Humberto.
