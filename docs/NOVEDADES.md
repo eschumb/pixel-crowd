@@ -1,6 +1,6 @@
 # Novedades
 
-## Versión 0.1.0 — diciembre de 2026
+## Versión 0.1.0 (diciembre de 2026)
 
 Primera versión de Pixel Crowd.
 
