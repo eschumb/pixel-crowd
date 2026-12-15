@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#07080F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Pixel Crowd</title>
+<link rel="stylesheet" href="/publico/publico.css">
+<link rel="icon" href="/shared/icono.svg" type="image/svg+xml">
+</head>
+<body>
+<div id="pixel" aria-hidden="true"></div>
+
+<!-- 1. Unirse: elegir lugar -->
+<section id="join" class="sheet" hidden>
+  <div class="brand"><span class="logo" aria-hidden="true"></span><span>Pixel Crowd</span></div>
+  <h1 id="eventName">Sé parte del show</h1>
+  <p class="lead">Tu teléfono va a ser un pixel de una pantalla gigante. Dinos dónde estás.</p>
+
+  <form id="seatForm" class="card" hidden>
+    <label>Sección<select id="fSection"></select></label>
+    <div class="row2">
+      <label>Fila<select id="fRow"></select></label>
+      <label>Butaca<input id="fSeat" inputmode="numeric" pattern="[0-9]*" placeholder="Núm."></label>
+    </div>
+    <button class="primary" type="submit">Listo</button>
+  </form>
+
+  <div id="tableForm" class="card" hidden>
+    <label>Tu mesa<select id="fTable"></select></label>
+    <button class="primary" id="tableOk" type="button">Listo</button>
+  </div>
+
+  <div id="zoneForm" class="card" hidden>
+    <p class="hint">Elige tu zona</p>
+    <div id="zoneButtons" class="zones"></div>
+  </div>
+
+  <div id="camForm" class="card" hidden>
+    <p class="hint">El equipo técnico va a ubicar tu teléfono con una cámara. Solo deja la pantalla viendo hacia el escenario.</p>
+    <button class="primary" id="camOk" type="button">Entrar</button>
+  </div>
+
+  <p id="joinError" class="error" role="alert"></p>
+  <button id="useZone" class="link" type="button">No sé mi lugar: elegir zona</button>
+</section>
+
+<!-- 2. Encender (el toque es necesario para pantalla completa, sonido y mantener la pantalla encendida) -->
+<section id="start" class="sheet" hidden>
+  <div class="brand"><span class="logo" aria-hidden="true"></span><span>Pixel Crowd</span></div>
+  <h1>¡Listo!</h1>
+  <p class="lead" id="placeLabel"></p>
+  <button class="go" id="startBtn" type="button">Encender mi pixel</button>
+  <p class="hint">Sube el brillo y no bloquees el teléfono. Levántalo con la pantalla hacia el escenario cuando te lo pidan.</p>
+</section>
+
+<!-- Capas encima del pixel -->
+<div id="countdown" class="overlay" hidden><div class="cd-title" id="cdTitle"></div><div class="cd-time" id="cdTime"></div></div>
+
+<section id="vote" class="panel" hidden>
+  <h2 id="voteQ"></h2>
+  <div id="voteOptions" class="vote-options"></div>
+  <p id="voteState" class="hint"></p>
+</section>
+
+<section id="game" class="panel" hidden>
+  <h2 id="gameTitle">¿Qué zona hace más ruido?</h2>
+  <div class="meter"><div id="gameMeter"></div></div>
+  <button id="micBtn" class="primary" type="button">Usar el micrófono</button>
+  <button id="cheerBtn" class="cheer" type="button" hidden>¡Toca para hacer ruido!</button>
+  <p id="gameState" class="hint"></p>
+</section>
+
+<section id="notes" class="panel" hidden>
+  <h2>Mensaje para los novios</h2>
+  <textarea id="noteText" maxlength="280" rows="3" placeholder="Escribe tu mensaje"></textarea>
+  <input id="noteFrom" maxlength="40" placeholder="Tu nombre (opcional)">
+  <div class="row2"><button id="noteSend" class="primary" type="button">Enviar</button><button id="noteClose" type="button">Cerrar</button></div>
+  <p id="noteState" class="hint"></p>
+</section>
+<button id="noteOpen" class="float" type="button" hidden>Mensaje a los novios</button>
+
+<div id="status" class="status" role="status"></div>
+<button id="menuBtn" class="menu" type="button" aria-label="Opciones">⋯</button>
+<section id="menu" class="panel" hidden>
+  <h2>Tu pixel</h2>
+  <p id="menuPlace" class="hint"></p>
+  <button id="changePlace" type="button">Cambiar mi lugar</button>
+  <button id="menuClose" class="primary" type="button">Volver</button>
+</section>
+
+<video id="awake" src="/publico/despierto.mp4" muted playsinline loop hidden></video>
+<script src="/shared/effects.js"></script>
+<script src="/publico/publico.js"></script>
+</body>
+</html>

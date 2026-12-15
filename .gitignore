@@ -1,0 +1,6 @@
+node_modules/
+target/
+dist/
+registros/
+*.crowd.tmp
+src-tauri/gen/

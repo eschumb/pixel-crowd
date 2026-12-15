@@ -1,0 +1,28 @@
+[package]
+name = "pixel-crowd"
+version = "0.1.0"
+description = "Pixel Crowd: las pantallas de los teléfonos del público como pixeles"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# oculta en el binario los nombres de archivos y claves de la prueba
+obfstr = "0.4"
+tokio = { version = "1", features = ["rt-multi-thread"] }
+crowd-core = { path = "../crowd-core", features = ["hardware", "dialogos"] }
+
+[profile.release]
+strip = "symbols"
+debug = false
+lto = true
+codegen-units = 1
+
+[features]
+# instalador para un cliente que ya pagó: arranca siempre con licencia (como Control Cues y Control Light)
+sin-prueba = []

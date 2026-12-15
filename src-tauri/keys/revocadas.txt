@@ -1,0 +1,2 @@
+# Licencias anuladas: los primeros 16 caracteres de la firma, una por renglón.
+# Lo escribe la app de licencias al revocar; vale desde la versión que se compile con este archivo.

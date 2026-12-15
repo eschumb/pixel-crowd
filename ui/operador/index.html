@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Pixel Crowd</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/operador/operador.css">
+<link rel="icon" href="/shared/icono.svg" type="image/svg+xml">
+</head>
+<body>
+<div id="app">
+  <nav id="side" aria-label="Pantallas">
+    <div class="brand"><div class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>Pixel Crowd</div>
+    <div class="showbox">
+      <input id="showName" aria-label="Nombre del show" spellcheck="false">
+      <div class="dim small" id="showPath">Sin guardar</div>
+      <div class="row"><button id="bNew" title="Show nuevo">Nuevo</button><button id="bOpen" title="Abrir (Ctrl+O)">Abrir</button><button id="bSave" title="Guardar (Ctrl+S)">Guardar</button></div>
+    </div>
+    <a data-view="show" class="on">Show en vivo</a>
+    <a data-view="efectos">Editor de efectos</a>
+    <a data-view="venue">Mapa del venue</a>
+    <a data-view="conexiones">Interacción y conexiones</a>
+    <div class="serverbox" id="serverBox">Conectando…</div>
+  </nav>
+  <main>
+    <section class="view" id="v-show"></section>
+    <section class="view" id="v-efectos" hidden></section>
+    <section class="view" id="v-venue" hidden></section>
+    <section class="view" id="v-conexiones" hidden></section>
+  </main>
+</div>
+<div id="toasts" aria-live="polite"></div>
+<div id="offline" hidden>Sin conexión con el núcleo. Reintentando…</div>
+<script src="/shared/effects.js"></script>
+<script src="/operador/vendor/qrcode.js"></script>
+<script src="/operador/app.js"></script>
+<script src="/operador/venue-draw.js"></script>
+<script src="/operador/view-show.js"></script>
+<script src="/operador/view-efectos.js"></script>
+<script src="/operador/view-venue.js"></script>
+<script src="/operador/view-conexiones.js"></script>
+<script src="/operador/calib.js"></script>
+<script src="/operador/licencia.js"></script>
+<script src="/operador/main.js"></script>
+</body>
+</html>

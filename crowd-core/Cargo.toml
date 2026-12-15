@@ -1,0 +1,34 @@
+[package]
+name = "crowd-core"
+version = "0.1.0"
+edition = "2021"
+description = "Núcleo de Pixel Crowd: servidor para los teléfonos, show, cues y entradas de control"
+
+[features]
+default = []
+# diálogos nativos para abrir/guardar (los activa la app de escritorio)
+dialogos = []
+# entradas que usan hardware del equipo (MIDI y audio para LTC)
+hardware = ["dep:midir", "dep:cpal"]
+
+[dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "sync", "time", "fs", "signal"] }
+axum = { version = "0.8", features = ["ws"] }
+futures-util = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rust-embed = "8"
+mime_guess = "2"
+uuid = { version = "1", features = ["v4"] }
+if-addrs = "0.13"
+socket2 = { version = "0.5", features = ["all"] }
+libloading = "0.8"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+rand = "0.8"
+dirs = "5"
+midir = { version = "0.10", optional = true }
+cpal = { version = "0.15", optional = true }
+
+[[bin]]
+name = "crowd-server"
+path = "src/bin/crowd-server.rs"

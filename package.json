@@ -1,0 +1,16 @@
+{
+  "name": "pixel-crowd",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Pixel Crowd: las pantallas de los teléfonos del público como pixeles",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "icons": "tauri icon icon/pixel-crowd.png",
+    "test": "cargo test --manifest-path crowd-core/Cargo.toml"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.9.0"
+  }
+}

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>NSCameraUsageDescription</key><string>Pixel Crowd usa la cámara para ubicar los teléfonos del público en la calibración.</string>
+<key>NSMicrophoneUsageDescription</key><string>Pixel Crowd escucha el timecode LTC en la entrada de audio que elijas.</string>
+<key>NSLocalNetworkUsageDescription</key><string>Pixel Crowd usa la red local para hablar con los teléfonos del público y recibir Art-Net, sACN y OSC.</string>
+<key>NSBonjourServices</key><array><string>_ndi._tcp</string></array>
+</dict></plist>
