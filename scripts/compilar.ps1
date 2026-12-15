@@ -29,7 +29,7 @@ Get-ChildItem src-tauri\target\release\bundle\msi\*.msi | Where-Object { $_.Name
 Get-ChildItem src-tauri\target\release\bundle\nsis\*.exe | Where-Object { $_.Name -like "*_$($ver)_*" } |
   Sort-Object LastWriteTime | Select-Object -Last 1 |
   Copy-Item -Destination "$winDir\Pixel-Crowd-$ver-Windows-instalador.exe" -Force
-if (Test-Path crowd-core\manual\Manual-Pixel-Crowd.pdf) { Copy-Item crowd-core\manual\Manual-Pixel-Crowd.pdf -Destination "$winDir\Manual-Pixel-Crowd-$ver.pdf" -Force }
+if (Test-Path "dist\Manual-Pixel-Crowd-$ver-Windows.pdf") { Copy-Item "dist\Manual-Pixel-Crowd-$ver-Windows.pdf" -Destination $winDir -Force }
 else { Write-Host 'Aviso: no se generó el manual en PDF (falta Edge o Chrome).' -ForegroundColor Yellow }
 
 Paso 'Listo'

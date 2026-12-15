@@ -44,7 +44,7 @@ BUNDLE="src-tauri/target/universal-apple-darwin/release/bundle"
 OUT="dist/Pixel-Crowd-$VERSION-Mac"
 mkdir -p "$OUT"
 cp "$(ls -t "$BUNDLE"/dmg/*.dmg | head -n 1)" "$OUT/Pixel-Crowd-$VERSION-macOS.dmg"
-[ -f crowd-core/manual/Manual-Pixel-Crowd.pdf ] && cp crowd-core/manual/Manual-Pixel-Crowd.pdf "$OUT/Manual-Pixel-Crowd-$VERSION.pdf"
+[ -f "dist/Manual-Pixel-Crowd-$VERSION-Mac.pdf" ] && cp "dist/Manual-Pixel-Crowd-$VERSION-Mac.pdf" "$OUT/"
 
 paso "Listo"
 ls -1 "$OUT"

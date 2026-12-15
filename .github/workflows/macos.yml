@@ -85,5 +85,5 @@ jobs:
           name: Pixel-Crowd-macOS
           path: |
             src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
-            crowd-core/manual/Manual-Pixel-Crowd.pdf
+            dist/Manual-Pixel-Crowd-*-Mac.pdf
           if-no-files-found: error

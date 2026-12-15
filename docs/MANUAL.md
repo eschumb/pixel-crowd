@@ -6,7 +6,7 @@ Pixel Crowd convierte la pantalla de cada teléfono del público en un pixel de 
 
 ### Cómo funciona por dentro
 
-El público no instala nada. La app del operador (Windows o Mac) trae su propio servidor web: cada persona escanea un QR, se abre una página en su navegador y su teléfono se vuelve un pixel.
+El público no instala nada. La app del operador trae su propio servidor web: cada persona escanea un QR, se abre una página en su navegador y su teléfono se vuelve un pixel.
 
 Cada teléfono conoce su lugar, ya sea por su butaca, su mesa, su zona o porque una cámara lo ubicó, y con esa posición calcula su propio color.
 
@@ -20,7 +20,7 @@ Desde la computadora corres una lista de cues con GO, igual que en una consola d
 
 | Qué | Para qué |
 |---|---|
-| Computadora con Windows 10/11 o macOS 12 o más nuevo | Correr Pixel Crowd (operador y servidor) |
+| <!-- solo:windows -->Computadora con Windows 10 u 11<!-- /solo --><!-- solo:mac -->Mac con macOS 12 o más nuevo (Apple Silicon o Intel)<!-- /solo --> | Correr Pixel Crowd (operador y servidor) |
 | Router o access points wifi | Que los teléfonos lleguen a la computadora |
 | Cable de red de la computadora al router (recomendado) | Que la computadora no dependa del wifi |
 | QR impresos o en pantalla | Que el público entre |
@@ -30,19 +30,24 @@ Desde la computadora corres una lista de cues con GO, igual que en una consola d
 
 ## Instalación y primer arranque
 
-### Windows
+<!-- solo:windows -->
+### Instalar
 
 1. Abre `Pixel-Crowd-<versión>-Windows-instalador.exe` (o el `.msi`) y sigue los pasos.
 2. Abre Pixel Crowd desde el menú Inicio.
 3. La primera vez, Windows pregunta si permites que Pixel Crowd use la red. Marca **Redes privadas** y acepta. Si Windows tiene marcado el wifi del venue como red pública, marca también **Redes públicas**.
 
 > Si no aceptaste el firewall, los teléfonos no se conectan. Para arreglarlo: Panel de control → Firewall de Windows Defender → Permitir una aplicación → marca Pixel Crowd en Privada.
-
-### macOS
+<!-- /solo -->
+<!-- solo:mac -->
+### Instalar
 
 1. Abre el `.dmg` y arrastra Pixel Crowd a Aplicaciones.
 2. La primera vez ábrelo con clic derecho → **Abrir**. La app no está firmada por Apple y macOS pide esto una sola vez.
 3. Acepta cuando macOS pida permiso para la red local. Si vas a calibrar por cámara o a recibir timecode, también te pedirá la cámara y el micrófono.
+
+> Si no aceptaste el permiso de red local, los teléfonos no se conectan. Para arreglarlo: Ajustes del Sistema → Privacidad y seguridad → Red local → activa Pixel Crowd. Si tienes el firewall de macOS encendido, permite también las conexiones entrantes de Pixel Crowd.
+<!-- /solo -->
 
 ### Al abrir
 
@@ -79,9 +84,9 @@ Al final está el estado del servidor, con la dirección que usan los teléfonos
 | Esc | Stop: apaga todo con fundido |
 | B | Blackout encendido o apagado |
 | T | Tap BPM |
-| Ctrl+S (⌘S en Mac) | Guardar |
-| Shift+Ctrl+S | Guardar como |
-| Ctrl+O (⌘O) | Abrir |
+| {{Ctrl}}+S | Guardar |
+| Shift+{{Ctrl}}+S | Guardar como |
+| {{Ctrl}}+O | Abrir |
 
 Los atajos no funcionan mientras escribes en un cuadro de texto, para no disparar nada por accidente.
 
@@ -94,7 +99,7 @@ Con estos pasos tienes un show funcionando en unos 10 minutos.
 3. Elige cómo se ubica cada teléfono: fila y butaca, mesa, solo zona o cámara.
 4. En *QR de acceso*, revisa que la red elegida sea la del wifi del público y prueba el QR con tu propio teléfono.
 5. En **Show en vivo** crea los cues y en el **Editor de efectos** elige el efecto de cada uno. Ver *Cómo se arman los cues*.
-6. Guarda el show con Ctrl+S.
+6. Guarda el show con {{Ctrl}}+S.
 7. Al abrir puertas, proyecta o imprime el QR. El público escanea, elige su lugar y toca **Encender mi pixel**.
 8. Corre el show con **GO** o la barra espaciadora.
 
@@ -206,7 +211,7 @@ No hay que oprimir nada para grabar un cue: cada cambio de número, nombre, fade
 
 El show completo además se autoguarda todo el tiempo. Si se cierra el programa o se va la luz, al volver a abrirlo aparece igual.
 
-Para tener el show en un archivo, ya sea para respaldarlo, llevarlo a otra computadora o tener varias versiones, usa **Guardar** (Ctrl+S). Ver *Guardar y abrir shows*.
+Para tener el show en un archivo, ya sea para respaldarlo, llevarlo a otra computadora o tener varias versiones, usa **Guardar** ({{Ctrl}}+S). Ver *Guardar y abrir shows*.
 
 ### Correr el show
 
@@ -519,17 +524,14 @@ Si se cae la red, el teléfono sigue con el último efecto y se reconecta solo c
 
 ## Guardar y abrir shows
 
-- **Guardar** (Ctrl+S) guarda el show como archivo `.crowd`. La primera vez pregunta dónde.
-- **Guardar como** (Shift+Ctrl+S, o Shift + clic en Guardar) guarda una copia con otro nombre.
-- **Abrir** (Ctrl+O) carga un `.crowd`.
+- **Guardar** ({{Ctrl}}+S) guarda el show como archivo `.crowd`. La primera vez pregunta dónde.
+- **Guardar como** (Shift+{{Ctrl}}+S, o Shift + clic en Guardar) guarda una copia con otro nombre.
+- **Abrir** ({{Ctrl}}+O) carga un `.crowd`.
 - **Nuevo** empieza un show de ejemplo: un auditorio con tres secciones y una lista de cues de muestra.
 
 El archivo `.crowd` lleva el venue, las zonas, los cues con sus efectos e imágenes, los ajustes de entradas y los límites de seguridad, así que basta para llevar el show a otra computadora.
 
-Además, el programa autoguarda el estado todo el tiempo en su carpeta de datos:
-
-- Windows: `%APPDATA%\Pixel Crowd\autoguardado.json`
-- macOS: `~/Library/Application Support/Pixel Crowd/autoguardado.json`
+Además, el programa autoguarda el estado todo el tiempo en su carpeta de datos, <!-- solo:windows -->`%APPDATA%\Pixel Crowd\autoguardado.json`<!-- /solo --><!-- solo:mac -->`~/Library/Application Support/Pixel Crowd/autoguardado.json`<!-- /solo -->.
 
 Al abrir el programa vuelve el último show tal como quedó, con los cambios que no se hayan guardado. El archivo se escribe aparte y luego se reemplaza, por eso un corte de luz no lo deja a medias.
 
@@ -577,7 +579,7 @@ En la app Licencias elige el programa Pixel Crowd, pega el código de equipo del
 - Revisa que el QR apunte a la red correcta.
 - Corre la lista completa con GO.
 - Ajusta los límites de seguridad.
-- Guarda el show con Ctrl+S y deja una copia en una memoria USB.
+- Guarda el show con {{Ctrl}}+S y deja una copia en una memoria USB.
 
 ### Durante el show
 
@@ -589,7 +591,7 @@ En la app Licencias elige el programa Pixel Crowd, pega el código de equipo del
 
 | Problema | Qué revisar |
 |---|---|
-| Los teléfonos no abren la página | Que estén en el mismo wifi que la computadora; que el firewall permita Pixel Crowd (en Windows, Redes privadas); que el QR use la red correcta. |
+| Los teléfonos no abren la página | Que estén en el mismo wifi que la computadora; <!-- solo:windows -->que el firewall de Windows permita Pixel Crowd en Redes privadas;<!-- /solo --><!-- solo:mac -->que Pixel Crowd tenga permiso de Red local en Ajustes del Sistema;<!-- /solo --> que el QR use la red correcta. |
 | La página abre pero no cambia de color | Que hayan tocado «Encender mi pixel»; que no esté activo el Blackout; que el cue no sea solo para otra zona. |
 | Algunos teléfonos van atrasados | La latencia en *Salud de la red*; mueve o agrega access points donde haya puntos rojos. |
 | La pantalla del teléfono se apaga | Pide subir el tiempo de bloqueo. La página intenta mantenerla encendida, pero algunos ahorradores de batería la apagan. |

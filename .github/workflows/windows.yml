@@ -52,7 +52,7 @@ jobs:
           mkdir -p "$OUT"
           cp src-tauri/target/release/bundle/msi/*.msi "$OUT/Pixel-Crowd-$VER-Windows.msi"
           cp src-tauri/target/release/bundle/nsis/*-setup.exe "$OUT/Pixel-Crowd-$VER-Windows-instalador.exe"
-          cp crowd-core/manual/Manual-Pixel-Crowd.pdf "$OUT/Manual-Pixel-Crowd-$VER.pdf"
+          cp "dist/Manual-Pixel-Crowd-$VER-Windows.pdf" "$OUT/"
           ls -la "$OUT"
           echo "OUT=$OUT" >> "$GITHUB_ENV"
 

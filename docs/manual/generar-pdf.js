@@ -5,8 +5,13 @@
 //
 //   node docs/manual/generar-pdf.js
 //
-// Deja:  crowd-core/manual/Manual-Pixel-Crowd.pdf  (va dentro de la app: botón «Manual»)
-//        dist/Manual-Pixel-Crowd-<versión>.pdf
+// Arma dos ediciones: Windows y Mac. Cambian la instalación, los atajos (Ctrl o ⌘), las carpetas y los
+// permisos. En docs/MANUAL.md, lo de una sola edición va entre <!-- solo:windows --> o <!-- solo:mac -->
+// y <!-- /solo -->, y {{Ctrl}} se vuelve Ctrl o ⌘.
+//
+// Deja:  crowd-core/manual/Manual-Pixel-Crowd.pdf  (la edición de este sistema; va dentro de la app)
+//        dist/Manual-Pixel-Crowd-<versión>-Windows.pdf y dist/Manual-Pixel-Crowd-<versión>-Mac.pdf
+// Con PX_MANUAL=windows o PX_MANUAL=mac eliges cuál va dentro de la app.
 // Imprime con Edge o Chrome sin ventana. Otra ruta: variable PX_CHROME.
 // Si no encuentra navegador avisa y sale sin error (la app se compila igual, sin manual).
 'use strict';
@@ -41,9 +46,19 @@ try { ({ marked } = require('marked')); } catch (_) {
 }
 const slug = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-function html() {
-  const md = leer('docs/MANUAL.md');
-  const nov = fs.existsSync(path.join(RAIZ, 'docs/NOVEDADES.md')) ? leer('docs/NOVEDADES.md') : '';
+const EDICIONES = { windows: { nombre: 'Windows', ctrl: 'Ctrl' }, mac: { nombre: 'Mac', ctrl: '⌘' } };
+
+// deja solo lo de esta edición
+function edicion(texto, ed) {
+  return texto
+    .replace(/<!-- solo:(\w+) -->([\s\S]*?)<!-- \/solo -->\n?/g, (_, cual, dentro) => (cual === ed ? dentro : ''))
+    .replace(/Shift\+\{\{Ctrl\}\}\+/g, ed === 'mac' ? '⇧⌘' : 'Shift+Ctrl+')
+    .replace(/\{\{Ctrl\}\}\+/g, ed === 'mac' ? '⌘' : 'Ctrl+');
+}
+
+function html(ed) {
+  const md = edicion(leer('docs/MANUAL.md'), ed);
+  const nov = fs.existsSync(path.join(RAIZ, 'docs/NOVEDADES.md')) ? edicion(leer('docs/NOVEDADES.md'), ed) : '';
   // índice con los títulos de capítulo (##)
   const caps = [...md.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
   if (nov) caps.push('Novedades por versión');
@@ -61,9 +76,9 @@ function html() {
   };
   const cuerpo = marked.parse(md.replace(/^# .+\n/, ''), { renderer: r });
   const novHtml = nov ? `<h2 id="${slug('Novedades por versión')}">Novedades por versión</h2>` + marked.parse(nov.replace(/^# .+\n/, '').replace(/^## /gm, '### '), { renderer: r }) : '';
-  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Manual de Pixel Crowd ${version}</title>
+  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Manual de Pixel Crowd ${version} para ${EDICIONES[ed].nombre}</title>
 <style>
-@page { size: Letter; margin: 18mm 17mm 20mm; @bottom-center { content: "Pixel Crowd ${version} · " counter(page); font: 8.5pt 'Segoe UI', sans-serif; color: #889; } }
+@page { size: Letter; margin: 18mm 17mm 20mm; @bottom-center { content: "Pixel Crowd ${version} para ${EDICIONES[ed].nombre} · " counter(page); font: 8.5pt 'Segoe UI', sans-serif; color: #889; } }
 @page :first { margin: 0; @bottom-center { content: none; } }
 * { box-sizing: border-box; }
 body { font: 10.5pt/1.5 'Segoe UI', -apple-system, 'Helvetica Neue', Roboto, sans-serif; color: #1b1e2b; margin: 0; }
@@ -104,9 +119,9 @@ hr { border: 0; border-top: 1px solid #d5dae8; margin: 16px 0; }
 <section class="portada">
   <div class="logo"><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <h1>Pixel Crowd</h1>
-  <div class="sub">Manual de uso · versión ${version}</div>
+  <div class="sub">Manual de uso · versión ${version} · edición para ${EDICIONES[ed].nombre}</div>
   <div class="foto"><img src="img/op-show.png" alt=""></div>
-  <div class="pie">Las pantallas de los teléfonos del público como pixeles de una pantalla gigante.<br>Windows y macOS · Compilado el ${hoy}</div>
+  <div class="pie">Las pantallas de los teléfonos del público como pixeles de una pantalla gigante.<br>${ed === 'mac' ? 'macOS 12 o más nuevo' : 'Windows 10 y 11'} · Compilado el ${hoy}</div>
 </section>
 ${indice}
 ${cuerpo}
@@ -114,17 +129,9 @@ ${novHtml}
 </body></html>`;
 }
 
-function main() {
-  const salida = path.join(AQUI, 'manual.html');
-  fs.writeFileSync(salida, html());
-  const nav = navegador();
-  if (!nav) {
-    console.warn('[manual] No encontré Edge ni Chrome: la app se compila sin el PDF del manual (usa PX_CHROME=ruta).');
-    return;
-  }
-  const dentro = path.join(RAIZ, 'crowd-core', 'manual');
-  fs.mkdirSync(dentro, { recursive: true });
-  const pdf = path.join(dentro, 'Manual-Pixel-Crowd.pdf');
+function imprimir(nav, ed, pdf) {
+  const salida = path.join(AQUI, `manual-${ed}.html`);
+  fs.writeFileSync(salida, html(ed));
   const perfil = fs.mkdtempSync(path.join(os.tmpdir(), 'px-manual-'));
   try {
     execFileSync(nav, [
@@ -133,17 +140,36 @@ function main() {
       `--print-to-pdf=${pdf}`, 'file://' + salida.replace(/\\/g, '/').replace(/^([A-Za-z]):/, '/$1:'),
     ], { stdio: 'pipe', timeout: 120000 });
   } catch (e) {
-    if (!fs.existsSync(pdf)) {
-      console.warn('[manual] No se pudo imprimir el PDF: ' + (e.stderr ? e.stderr.toString().slice(-400) : e.message));
-      return;
-    }
+    if (!fs.existsSync(pdf)) throw new Error(e.stderr ? e.stderr.toString().slice(-400) : e.message);
   } finally {
     try { fs.rmSync(perfil, { recursive: true, force: true }); } catch (_) {}
   }
+}
+
+function main() {
+  const nav = navegador();
+  if (!nav) {
+    console.warn('[manual] No encontré Edge ni Chrome: la app se compila sin el PDF del manual (usa PX_CHROME=ruta).');
+    return;
+  }
+  const aqui = process.env.PX_MANUAL || (process.platform === 'darwin' ? 'mac' : 'windows');
   const dist = path.join(RAIZ, 'dist');
+  const dentro = path.join(RAIZ, 'crowd-core', 'manual');
   fs.mkdirSync(dist, { recursive: true });
-  fs.copyFileSync(pdf, path.join(dist, `Manual-Pixel-Crowd-${version}.pdf`));
-  console.log(`[manual] Listo: ${path.relative(RAIZ, pdf)} (${Math.round(fs.statSync(pdf).size / 1024)} KB) y dist/Manual-Pixel-Crowd-${version}.pdf`);
+  fs.mkdirSync(dentro, { recursive: true });
+  for (const ed of Object.keys(EDICIONES)) {
+    const pdf = path.join(dist, `Manual-Pixel-Crowd-${version}-${EDICIONES[ed].nombre}.pdf`);
+    try { fs.rmSync(pdf, { force: true }); } catch (_) {}
+    try {
+      imprimir(nav, ed, pdf);
+    } catch (e) {
+      console.warn(`[manual] No se pudo imprimir la edición ${EDICIONES[ed].nombre}: ${e.message}`);
+      continue;
+    }
+    console.log(`[manual] ${path.relative(RAIZ, pdf)} (${Math.round(fs.statSync(pdf).size / 1024)} KB)`);
+    if (ed === aqui) fs.copyFileSync(pdf, path.join(dentro, 'Manual-Pixel-Crowd.pdf'));
+  }
+  if (fs.existsSync(path.join(dentro, 'Manual-Pixel-Crowd.pdf'))) console.log(`[manual] Dentro de la app va la edición para ${EDICIONES[aqui].nombre}.`);
 }
 
 main();
